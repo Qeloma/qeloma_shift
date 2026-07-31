@@ -2,6 +2,8 @@ import React, { useRef, useEffect, useState } from 'react';
 import * as d3 from 'd3';
 import { ChangeReport, MaterialChangeItem } from '../types/qeloma';
 import { TrendingUp, AlertCircle, Info, ShieldAlert } from 'lucide-react';
+import { useTheme } from '../lib/themeContext';
+import { severityStyles } from './SeverityBadge';
 
 interface ImpactTrendPoint {
   id: string;
@@ -21,9 +23,17 @@ interface ImpactTrendChartProps {
 }
 
 export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = [], changes = [] }) => {
+  const { isDark } = useTheme();
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredPoint, setHoveredPoint] = useState<ImpactTrendPoint | null>(null);
   const [dimensions, setDimensions] = useState({ width: 600, height: 180 });
+
+  // Theme-aware raw color constants for the D3/SVG canvas — Tailwind's
+  // `dark:` variant can't reach into SVG attributes, so these mirror the
+  // same light/dark pairing used by severityStyles / --qs-* CSS vars.
+  const axisGridColor = isDark ? '#334155' : '#e7e5e4'; // slate-700 / stone-200
+  const axisTickColor = isDark ? '#94a3b8' : '#78716c'; // slate-400 / stone-500
+  const axisLabelHoverColor = isDark ? '#f8fafc' : '#0f172a'; // slate-50 / slate-900
 
   // Handle responsive sizing
   useEffect(() => {
@@ -143,18 +153,18 @@ export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = []
   const yTicks = yScale.ticks(4);
 
   return (
-    <div className="bg-white rounded-xl border border-stone-300 p-4 shadow-2xs space-y-3">
+    <div className="bg-white dark:bg-slate-900 rounded-xl border border-stone-300 dark:border-slate-800 p-4 shadow-2xs space-y-3">
       {/* Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 dark:border-slate-800 pb-2">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-orange-100 border border-orange-200 text-orange-700 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-orange-100 dark:bg-orange-950/50 border border-orange-200 dark:border-orange-900 text-orange-700 dark:text-orange-400 flex items-center justify-center">
             <TrendingUp className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wider font-mono">
+            <h3 className="text-xs font-bold text-stone-900 dark:text-white uppercase tracking-wider font-mono">
               Cumulative Materiality Impact Score (D3 Engine)
             </h3>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-[11px] text-stone-500 dark:text-slate-400">
               Tracks risk score accumulation across consecutive document version comparisons
             </p>
           </div>
@@ -162,11 +172,11 @@ export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = []
 
         {points.length > 0 && (
           <div className="flex items-center gap-3 font-mono text-xs">
-            <span className="text-stone-500">
-              Peak Score: <strong className="text-stone-900">{maxScore} pts</strong>
+            <span className="text-stone-500 dark:text-slate-400">
+              Peak Score: <strong className="text-stone-900 dark:text-white">{maxScore} pts</strong>
             </span>
-            <span className="text-stone-500">
-              Series Points: <strong className="text-stone-900">{points.length}</strong>
+            <span className="text-stone-500 dark:text-slate-400">
+              Series Points: <strong className="text-stone-900 dark:text-white">{points.length}</strong>
             </span>
           </div>
         )}
@@ -175,7 +185,7 @@ export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = []
       {/* D3 Graph Canvas Container */}
       <div ref={containerRef} className="relative w-full overflow-hidden select-none">
         {points.length === 0 ? (
-          <div className="h-32 flex items-center justify-center text-xs text-stone-400 italic">
+          <div className="h-32 flex items-center justify-center text-xs text-stone-400 dark:text-slate-500 italic">
             No report history available to calculate impact trend.
           </div>
         ) : (
@@ -191,13 +201,13 @@ export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = []
               {/* Horizontal Gridlines */}
               {yTicks.map((tick) => (
                 <g key={tick} transform={`translate(0, ${yScale(tick)})`}>
-                  <line x1={0} x2={innerWidth} stroke="#e7e5e4" strokeDasharray="3 3" />
+                  <line x1={0} x2={innerWidth} stroke={axisGridColor} strokeDasharray="3 3" />
                   <text
                     x={-8}
                     y={3}
                     textAnchor="end"
                     fontSize={10}
-                    fill="#78716c"
+                    fill={axisTickColor}
                     className="font-mono"
                   >
                     {tick}
@@ -236,8 +246,14 @@ export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = []
                       cx={cx}
                       cy={cy}
                       r={isHovered ? 6 : 4.5}
-                      fill={p.highCount > 0 ? '#dc2626' : p.medCount > 0 ? '#f59e0b' : '#10b981'}
-                      stroke="#ffffff"
+                      fill={
+                        p.highCount > 0
+                          ? (isDark ? severityStyles.high.dotDark : severityStyles.high.dot)
+                          : p.medCount > 0
+                          ? (isDark ? severityStyles.medium.dotDark : severityStyles.medium.dot)
+                          : (isDark ? severityStyles.low.dotDark : severityStyles.low.dot)
+                      }
+                      stroke={isDark ? '#0f172a' : '#ffffff'}
                       strokeWidth={2}
                       className="transition-all duration-150"
                     />
@@ -248,7 +264,7 @@ export const ImpactTrendChart: React.FC<ImpactTrendChartProps> = ({ reports = []
                       y={innerHeight + 18}
                       textAnchor="middle"
                       fontSize={10}
-                      fill={isHovered ? '#0f172a' : '#78716c'}
+                      fill={isHovered ? axisLabelHoverColor : axisTickColor}
                       fontWeight={isHovered ? 'bold' : 'normal'}
                       className="font-mono truncate"
                     >

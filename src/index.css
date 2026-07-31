@@ -13,9 +13,22 @@
   --qs-medium: #B08900;
   --qs-added: #2E7D5B;
 
+  /* --qs-font-head is the display face for large marketing headlines (see
+     pages/MarketingPage) — distinct from the font-serif wordmark treatment,
+     which intentionally keeps Tailwind's default serif stack. */
   --qs-font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
   --qs-font-body: 'Inter', system-ui, sans-serif;
   --qs-font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Maps the brand type tokens above into real Tailwind utilities so
+   font-sans/font-mono/font-head resolve to the loaded webfonts instead of
+   generic system stacks (font-serif is left as Tailwind's default on
+   purpose — it already matches the sibling Qeloma apps' wordmark look). */
+@theme {
+  --font-sans: var(--qs-font-body);
+  --font-mono: var(--qs-font-mono);
+  --font-head: var(--qs-font-head);
 }
 
 .dark {

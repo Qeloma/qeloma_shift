@@ -22,6 +22,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     const root = document.documentElement;
 
+    // Background/text colors for both modes live in the `.dark` cascade in
+    // src/index.css — toggling the class is enough, no inline style needed.
     const updateTheme = () => {
       let activeDark = false;
       if (theme === 'dark') {
@@ -33,17 +35,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
 
       setIsDark(activeDark);
-      if (activeDark) {
-        root.classList.add('dark');
-        document.body.classList.add('dark');
-        document.body.style.backgroundColor = '#020617';
-        document.body.style.color = '#f8fafc';
-      } else {
-        root.classList.remove('dark');
-        document.body.classList.remove('dark');
-        document.body.style.backgroundColor = '#f5f5f4';
-        document.body.style.color = '#1e293b';
-      }
+      root.classList.toggle('dark', activeDark);
     };
 
     updateTheme();

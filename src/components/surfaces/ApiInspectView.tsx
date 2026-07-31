@@ -27,10 +27,10 @@ export const ApiInspectView: React.FC<ApiInspectViewProps> = ({ capabilities }) 
   return (
     <div className="space-y-6 max-w-5xl mx-auto">
       {/* Overview */}
-      <div className="bg-white p-6 rounded-xl border border-stone-300 shadow-sm space-y-3">
-        <h2 className="text-xl font-bold text-stone-900">Developer API & Integration Specs</h2>
-        <p className="text-sm text-stone-600">
-          QelomaShift exposes a clean REST API under <code className="bg-stone-100 font-mono text-xs px-1.5 py-0.5 rounded border border-stone-200">/v1</code>.
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-stone-300 dark:border-slate-800 shadow-sm space-y-3">
+        <h2 className="text-xl font-bold text-stone-900 dark:text-white">Developer API & Integration Specs</h2>
+        <p className="text-sm text-stone-600 dark:text-slate-300">
+          QelomaShift exposes a clean REST API under <code className="bg-stone-100 dark:bg-slate-800 font-mono text-xs px-1.5 py-0.5 rounded border border-stone-200 dark:border-slate-700">/v1</code>.
           Integrate directly into your legal tech, compliance, GRC, or DevOps tools.
         </p>
       </div>
@@ -70,9 +70,9 @@ export const ApiInspectView: React.FC<ApiInspectViewProps> = ({ capabilities }) 
       </div>
 
       {/* Capability Plugins Registry List */}
-      <div className="bg-white p-6 rounded-xl border border-stone-300 shadow-sm space-y-4">
-        <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
-          <Cpu className="w-5 h-5 text-orange-600" />
+      <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-stone-300 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 className="text-base font-bold text-stone-900 dark:text-white flex items-center gap-2">
+          <Cpu className="w-4 h-4 text-orange-600 dark:text-orange-400" />
           <span>Registered Engine Capabilities (Self-Describing Plugins)</span>
         </h3>
 
@@ -80,19 +80,19 @@ export const ApiInspectView: React.FC<ApiInspectViewProps> = ({ capabilities }) 
           {capabilities.map((cap) => (
             <div
               key={cap.id}
-              className="p-4 rounded-xl border border-stone-200 bg-stone-50/60 space-y-2 hover:border-stone-300 transition-colors"
+              className="p-4 rounded-xl border border-stone-200 dark:border-slate-700 bg-stone-50/60 dark:bg-slate-800/60 space-y-2 hover:border-stone-300 dark:hover:border-slate-600 transition-colors"
             >
               <div className="flex items-center justify-between">
-                <span className="font-bold text-xs font-mono text-slate-900 bg-stone-200 px-2 py-0.5 rounded">
+                <span className="font-bold text-xs font-mono text-slate-900 dark:text-white bg-stone-200 dark:bg-slate-700 px-2 py-0.5 rounded-md">
                   {cap.id}
                 </span>
-                <span className="text-[10px] font-mono text-stone-500">
+                <span className="text-[10px] font-mono text-stone-500 dark:text-slate-400">
                   Gate: {Math.round(cap.confidenceGate * 100)}%
                 </span>
               </div>
-              <h4 className="font-semibold text-xs text-stone-900">{cap.name}</h4>
-              <p className="text-xs text-stone-600 leading-relaxed">{cap.description}</p>
-              <div className="pt-2 border-t border-stone-200/60 text-[11px] text-stone-500 italic">
+              <h4 className="font-semibold text-xs text-stone-900 dark:text-white">{cap.name}</h4>
+              <p className="text-xs text-stone-600 dark:text-slate-300 leading-relaxed">{cap.description}</p>
+              <div className="pt-2 border-t border-stone-200/60 dark:border-slate-700/60 text-[11px] text-stone-500 dark:text-slate-400 italic">
                 Fallback: {cap.fallback}
               </div>
             </div>
