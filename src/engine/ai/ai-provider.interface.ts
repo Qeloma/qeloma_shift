@@ -1,4 +1,4 @@
-import { InputEnvelope, ChangePolicy, MaterialChangeItem, ChangeReportSummary } from '../../types/qeloma';
+import { InputEnvelope, ChangePolicy, MaterialChangeItem, ChangeReportSummary } from '../../types/qeloma.js';
 
 export interface AIAnalysisRequest {
   envelopeA: InputEnvelope;

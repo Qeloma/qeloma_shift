@@ -1,4 +1,4 @@
-import { InputEnvelope, EnvelopeUnit, InputKind } from '../../types/qeloma';
+import { InputEnvelope, EnvelopeUnit, InputKind } from '../../types/qeloma.js';
 
 /**
  * Simple sha256 helper for browser/Node environment

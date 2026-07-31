@@ -1,4 +1,4 @@
-import { ChangeReport } from '../../types/qeloma';
+import { ChangeReport } from '../../types/qeloma.js';
 
 export class ReportRepository {
   private static reports: Map<string, ChangeReport> = new Map();

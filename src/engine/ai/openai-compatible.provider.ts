@@ -1,6 +1,6 @@
 import { GoogleGenAI, Type } from '@google/genai';
-import { AIProvider, AIAnalysisRequest, AIAnalysisResponse } from './ai-provider.interface';
-import { MaterialChangeItem, ChangeReportSummary, MaterialityBand } from '../../types/qeloma';
+import { AIProvider, AIAnalysisRequest, AIAnalysisResponse } from './ai-provider.interface.js';
+import { MaterialChangeItem, ChangeReportSummary, MaterialityBand } from '../../types/qeloma.js';
 
 export class OpenAICompatibleProvider implements AIProvider {
   name = 'openai-compatible';

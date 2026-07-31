@@ -1,4 +1,4 @@
-import { CapabilityInfo } from '../../types/qeloma';
+import { CapabilityInfo } from '../../types/qeloma.js';
 
 export const CORE_CAPABILITIES: CapabilityInfo[] = [
   {

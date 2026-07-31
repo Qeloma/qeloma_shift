@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'http';
-import { app, bootstrapInitialState } from '../../server/app';
+import { app, bootstrapInitialState } from '../../server/app.js';
 
 bootstrapInitialState();
 

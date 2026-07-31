@@ -1,5 +1,5 @@
-import { ChangePolicy } from '../../types/qeloma';
-import { simpleHash } from '../ingestion/normalizer';
+import { ChangePolicy } from '../../types/qeloma.js';
+import { simpleHash } from '../ingestion/normalizer.js';
 
 export const PRESET_POLICIES: Record<string, ChangePolicy> = {
   'contract-review': {

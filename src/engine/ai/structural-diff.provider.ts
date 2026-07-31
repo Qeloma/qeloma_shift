@@ -1,5 +1,5 @@
-import { AIProvider, AIAnalysisRequest, AIAnalysisResponse } from './ai-provider.interface';
-import { MaterialChangeItem, MaterialityBand } from '../../types/qeloma';
+import { AIProvider, AIAnalysisRequest, AIAnalysisResponse } from './ai-provider.interface.js';
+import { MaterialChangeItem, MaterialityBand } from '../../types/qeloma.js';
 
 export class StructuralDiffProvider implements AIProvider {
   name = 'structural-diff';

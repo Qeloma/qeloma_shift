@@ -1,9 +1,9 @@
-import { MonitoredStream, StreamVersionNode, ChangeReport, MaterialityBand } from '../../types/qeloma';
-import { IngestionNormalizer } from '../ingestion/normalizer';
-import { PolicyRegistry } from '../policies/policy.registry';
-import { ChangeOrchestrator } from '../orchestrator/change.orchestrator';
-import { ReportRepository } from '../reports/report.repository';
-import { WebhookDispatcher } from '../subscriptions/webhook.dispatcher';
+import { MonitoredStream, StreamVersionNode, ChangeReport, MaterialityBand } from '../../types/qeloma.js';
+import { IngestionNormalizer } from '../ingestion/normalizer.js';
+import { PolicyRegistry } from '../policies/policy.registry.js';
+import { ChangeOrchestrator } from '../orchestrator/change.orchestrator.js';
+import { ReportRepository } from '../reports/report.repository.js';
+import { WebhookDispatcher } from '../subscriptions/webhook.dispatcher.js';
 
 export class StreamService {
   private static streams: Map<string, MonitoredStream> = new Map();

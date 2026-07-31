@@ -1,7 +1,7 @@
-import { InputEnvelope, ChangePolicy, ChangeReport } from '../../types/qeloma';
-import { OpenAICompatibleProvider } from '../ai/openai-compatible.provider';
-import { StructuralDiffProvider } from '../ai/structural-diff.provider';
-import { simpleHash } from '../ingestion/normalizer';
+import { InputEnvelope, ChangePolicy, ChangeReport } from '../../types/qeloma.js';
+import { OpenAICompatibleProvider } from '../ai/openai-compatible.provider.js';
+import { StructuralDiffProvider } from '../ai/structural-diff.provider.js';
+import { simpleHash } from '../ingestion/normalizer.js';
 
 export class ChangeOrchestrator {
   private aiProvider = new OpenAICompatibleProvider();

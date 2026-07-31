@@ -1,13 +1,13 @@
 import express, { Request, Response } from 'express';
 import dotenv from 'dotenv';
-import { IngestionNormalizer } from '../src/engine/ingestion/normalizer';
-import { PolicyRegistry } from '../src/engine/policies/policy.registry';
-import { ChangeOrchestrator } from '../src/engine/orchestrator/change.orchestrator';
-import { ReportRepository } from '../src/engine/reports/report.repository';
-import { StreamService } from '../src/engine/streams/stream.service';
-import { WebhookDispatcher } from '../src/engine/subscriptions/webhook.dispatcher';
-import { CapabilityRegistry } from '../src/engine/capabilities/capability.registry';
-import { SAMPLE_PRESETS } from '../src/engine/data/samplePresets';
+import { IngestionNormalizer } from '../src/engine/ingestion/normalizer.js';
+import { PolicyRegistry } from '../src/engine/policies/policy.registry.js';
+import { ChangeOrchestrator } from '../src/engine/orchestrator/change.orchestrator.js';
+import { ReportRepository } from '../src/engine/reports/report.repository.js';
+import { StreamService } from '../src/engine/streams/stream.service.js';
+import { WebhookDispatcher } from '../src/engine/subscriptions/webhook.dispatcher.js';
+import { CapabilityRegistry } from '../src/engine/capabilities/capability.registry.js';
+import { SAMPLE_PRESETS } from '../src/engine/data/samplePresets.js';
 
 dotenv.config();
 

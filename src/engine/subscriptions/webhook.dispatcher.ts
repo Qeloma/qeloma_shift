@@ -1,5 +1,5 @@
-import { WebhookSubscription, WebhookDispatchEvent, ChangeReport, ChangePolicy } from '../../types/qeloma';
-import { simpleHash } from '../ingestion/normalizer';
+import { WebhookSubscription, WebhookDispatchEvent, ChangeReport, ChangePolicy } from '../../types/qeloma.js';
+import { simpleHash } from '../ingestion/normalizer.js';
 
 export class WebhookDispatcher {
   private static subscriptions: Map<string, WebhookSubscription> = new Map();
