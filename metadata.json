@@ -1,0 +1,8 @@
+{
+  "name": "QelomaShift",
+  "description": "Standalone, embeddable semantic change-intelligence engine that tells products what materially changed, how much it matters, and what to do.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

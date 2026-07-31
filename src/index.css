@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --qs-brand: #2C3E50;
+  --qs-accent: #C0532E;
+  --qs-surface: #F8F7F5;
+  --qs-panel: #FFFFFF;
+  --qs-border: #E5E2DC;
+  --qs-muted: #6B6B6B;
+  --qs-high: #B23B3B;
+  --qs-medium: #B08900;
+  --qs-added: #2E7D5B;
+
+  --qs-font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --qs-font-body: 'Inter', system-ui, sans-serif;
+  --qs-font-mono: 'JetBrains Mono', monospace;
+}
+
+.dark {
+  --qs-brand: #0F172A;
+  --qs-accent: #E0743F;
+  --qs-surface: #0B1120;
+  --qs-panel: #1E293B;
+  --qs-border: #334155;
+  --qs-muted: #94A3B8;
+  --qs-high: #EF4444;
+  --qs-medium: #F59E0B;
+  --qs-added: #10B981;
+}
+
+html, body {
+  background-color: var(--qs-surface);
+  color: #1A2530;
+  font-family: var(--qs-font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dark, .dark html, .dark body {
+  background-color: #020617;
+  color: #F8FAFC;
+}
+
+.bg-qs-brand { background-color: var(--qs-brand); }
+.bg-qs-accent { background-color: var(--qs-accent); }
+.bg-qs-surface { background-color: var(--qs-surface); }
+.bg-qs-panel { background-color: var(--qs-panel); }
+
+.text-qs-brand { color: var(--qs-brand); }
+.text-qs-accent { color: var(--qs-accent); }
+.text-qs-muted { color: var(--qs-muted); }
+
+.border-qs-border { border-color: var(--qs-border); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Interactive SVG icon hover transitions */
+button svg, a svg, .interactive-svg {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+button:hover > svg, a:hover > svg, .group:hover .group-hover\:scale-110 {
+  transform: scale(1.1);
+}
