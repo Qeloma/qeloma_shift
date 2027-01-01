@@ -27,7 +27,7 @@ export class OpenAICompatibleProvider implements AIProvider {
     ].filter((m, i, arr) => arr.indexOf(m) === i); // deduplicate
 
     const prompt = `
-You are QelomaShift, a senior semantic change-intelligence engine.
+You are Qeloma Shift, a senior semantic change-intelligence engine.
 Analyze two versions of an input document (Version A = Prior, Version B = Current) against the provided Change Policy.
 
 === CHANGE POLICY ===

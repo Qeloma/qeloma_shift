@@ -53,7 +53,7 @@ export class ChangeOrchestrator {
           source = 'structural-fallback';
         }
       } catch (error: any) {
-        console.log(`[QelomaShift] AI provider notice (${error?.message || error}). Executing instant structural fallback.`);
+        console.log(`[Qeloma Shift] AI provider notice (${error?.message || error}). Executing instant structural fallback.`);
         analysisResult = await this.fallbackProvider.analyzeChange({
           envelopeA,
           envelopeB,

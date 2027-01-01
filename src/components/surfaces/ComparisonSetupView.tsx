@@ -53,7 +53,7 @@ export const ComparisonSetupView: React.FC<ComparisonSetupViewProps> = ({
       <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-stone-300 dark:border-slate-800 shadow-sm space-y-3">
         <h2 className="text-xl font-bold text-stone-900 dark:text-white">Run Semantic Change Intelligence</h2>
         <p className="text-sm text-stone-600 dark:text-slate-300 leading-relaxed">
-          Provide two versions of any document, contract, policy, or infrastructure config. QelomaShift semantically aligns corresponding units, scores materiality against the selected policy, explains real-world impact, and recommends follow-up actions.
+          Provide two versions of any document, contract, policy, or infrastructure config. Qeloma Shift semantically aligns corresponding units, scores materiality against the selected policy, explains real-world impact, and recommends follow-up actions.
         </p>
 
         {/* Quick Presets bar */}
@@ -180,7 +180,7 @@ export const ComparisonSetupView: React.FC<ComparisonSetupViewProps> = ({
             ) : (
               <>
                 <Sparkles className="w-4 h-4 text-amber-200" />
-                <span>Run QelomaShift Change Intelligence Engine</span>
+                <span>Run Qeloma Shift Change Intelligence Engine</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </>
             )}

@@ -26,7 +26,7 @@ export const QELOMA_SUITE: QelomaSuiteProduct[] = [
     variant: 'Lens',
     tagline: 'AI document understanding',
     description: 'Drop anything in — contracts, forms, scans — and get structured, queryable understanding back.',
-    url: 'https://qelomalens.vercel.app/',
+    url: 'https://qeloma-lens-studio.vercel.app/',
     accent: '#E0743F',
   },
   {

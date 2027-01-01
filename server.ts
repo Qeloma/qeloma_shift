@@ -28,6 +28,6 @@ async function setupVite() {
 
 setupVite().then(() => {
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`QelomaShift server running on http://0.0.0.0:${PORT}`);
+    console.log(`Qeloma Shift server running on http://0.0.0.0:${PORT}`);
   });
 });

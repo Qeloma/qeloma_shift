@@ -37,7 +37,7 @@ export const ChangeReportView: React.FC<ChangeReportViewProps> = ({
       <div className="flex flex-col items-center justify-center py-20 space-y-4">
         <RefreshCw className="w-8 h-8 text-orange-600 animate-spin" />
         <p className="text-sm font-semibold text-stone-700 dark:text-slate-300">
-          Running QelomaShift Change Intelligence Engine...
+          Running Qeloma Shift Change Intelligence Engine...
         </p>
         <p className="text-xs text-stone-500 dark:text-slate-400 font-mono">
           Semantically aligning units, scoring materiality, analyzing impact & actions

@@ -1,5 +1,5 @@
 /**
- * QelomaShift Core Type Definitions
+ * Qeloma Shift Core Type Definitions
  * Sibling engine to QelomaLens & QelomaVerdict
  */
 

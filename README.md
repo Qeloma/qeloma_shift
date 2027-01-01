@@ -1,10 +1,10 @@
-# QelomaShift — Semantic Change-Intelligence Engine
+# Qeloma Shift — Semantic Change-Intelligence Engine
 
 > **Not what changed — what it means, how much it matters, and what to do about it.**
 
-QelomaShift is a standalone, embeddable, domain-agnostic **semantic change-intelligence engine**. Given two (or more) versions of any input (contracts, policies, Kubernetes infrastructure drift, Terms of Service, datasheets), it tells a product **what materially changed, how much it matters, and what to do** — ranked, explained, actionable change intelligence.
+Qeloma Shift is a standalone, embeddable, domain-agnostic **semantic change-intelligence engine**. Given two (or more) versions of any input (contracts, policies, Kubernetes infrastructure drift, Terms of Service, datasheets), it tells a product **what materially changed, how much it matters, and what to do** — ranked, explained, actionable change intelligence.
 
-It is the third engine in the Qeloma suite (after [QelomaLens](https://qelomalens.vercel.app/) and [QelomaVerdict](https://qeloma-verdict.vercel.app/)) and reuses the family DNA: the same Input Envelope, the same capability-plugin architecture, and the same OpenAI-SDK-compatible model layer. See the in-app [Brand page](http://localhost:3000/brand) for the shared color/type tokens and the rest of the suite ([Qeloma Cover Studio](https://cover-studio-eight.vercel.app/) included).
+It is the third engine in the Qeloma suite (after [QelomaLens](https://qeloma-lens-studio.vercel.app/) and [QelomaVerdict](https://qeloma-verdict.vercel.app/)) and reuses the family DNA: the same Input Envelope, the same capability-plugin architecture, and the same OpenAI-SDK-compatible model layer. See the in-app [Brand page](http://localhost:3000/brand) for the shared color/type tokens and the rest of the suite ([Qeloma Cover Studio](https://cover-studio-eight.vercel.app/) included).
 
 ---
 

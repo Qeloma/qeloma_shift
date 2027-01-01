@@ -30,7 +30,7 @@ export const ApiInspectView: React.FC<ApiInspectViewProps> = ({ capabilities }) 
       <div className="bg-white dark:bg-slate-900 p-6 rounded-xl border border-stone-300 dark:border-slate-800 shadow-sm space-y-3">
         <h2 className="text-xl font-bold text-stone-900 dark:text-white">Developer API & Integration Specs</h2>
         <p className="text-sm text-stone-600 dark:text-slate-300">
-          QelomaShift exposes a clean REST API under <code className="bg-stone-100 dark:bg-slate-800 font-mono text-xs px-1.5 py-0.5 rounded border border-stone-200 dark:border-slate-700">/v1</code>.
+          Qeloma Shift exposes a clean REST API under <code className="bg-stone-100 dark:bg-slate-800 font-mono text-xs px-1.5 py-0.5 rounded border border-stone-200 dark:border-slate-700">/v1</code>.
           Integrate directly into your legal tech, compliance, GRC, or DevOps tools.
         </p>
       </div>

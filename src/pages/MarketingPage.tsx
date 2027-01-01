@@ -61,7 +61,7 @@ export default function MarketingPage() {
           </h1>
 
           <p className="mt-6 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            QelomaShift is a standalone, embeddable semantic change-intelligence engine. Give it
+            Qeloma Shift is a standalone, embeddable semantic change-intelligence engine. Give it
             two versions of any contract, policy, config, or datasheet — it tells you what
             materially changed, how much it matters, and what to do about it.
           </p>
@@ -142,7 +142,7 @@ export default function MarketingPage() {
               The Qeloma Suite
             </h2>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              QelomaShift shares its Input Envelope, capability-plugin architecture, and model
+              Qeloma Shift shares its Input Envelope, capability-plugin architecture, and model
               layer with the rest of the family.
             </p>
           </div>
